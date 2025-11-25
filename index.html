@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Lector de codis ZXing</title>
+  <style>
+    video { width: 300px; }
+  </style>
+</head>
+<body>
+
+<h2>Lector de codis (ZXing)</h2>
+<video id="video" autoplay></video>
+<p><strong>Codi detectat:</strong> <span id="result"></span></p>
+
+<script type="module">
+  import { BrowserMultiFormatReader } from "https://cdn.jsdelivr.net/npm/@zxing/library@latest/+esm";
+
+  const reader = new BrowserMultiFormatReader();
+  const video = document.getElementById("video");
+
+  reader.decodeFromVideoDevice(null, video, (result, err) => {
+    if (result) {
+      document.getElementById("result").textContent = result.getText();
+    }
+  });
+</script>
+
+</body>
+</html>
